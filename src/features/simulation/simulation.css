@@ -101,7 +101,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin: -.35rem 0 .55rem;
+  margin: .65rem 0 .55rem;
   font-size: .9375rem;
   text-decoration: underline;
 }
@@ -138,17 +138,13 @@
   gap: .7rem;
 }
 
-.simulation-card-title h2,
-.simulation-detail-section h2 {
+.simulation-card-title h2 {
   font-size: clamp(1.25rem, 1.1rem + .65vw, 1.65rem);
   font-weight: 600;
   line-height: 1.25;
 }
 
-.simulation-catalogue p,
-.simulation-detail-section > p,
-.simulation-stage-detail p,
-.simulation-architecture p {
+.simulation-catalogue p {
   color: var(--portfolio-muted);
 }
 
@@ -173,62 +169,182 @@
 
 .simulation-detail-section {
   padding-block: clamp(1.15rem, 3.5vw, 2.25rem);
-  border-top: 1px solid var(--portfolio-rule);
+  border-top: 1px solid var(--paper-rule);
+}
+
+.simulation-paper {
+  --paper-background: var(--portfolio-background);
+  --paper-figure: var(--portfolio-panel);
+  --paper-ink: var(--portfolio-text);
+  --paper-muted: var(--portfolio-muted);
+  --paper-accent: var(--portfolio-highlight);
+  --paper-rule: var(--portfolio-rule);
+  --paper-control: var(--portfolio-control);
+  padding-block: clamp(.9rem, 3vw, 2rem);
+  color: var(--paper-ink);
+}
+
+.simulation-paper :focus-visible {
+  outline-color: var(--paper-accent);
+}
+
+.simulation-paper-header {
+  padding-bottom: clamp(1.35rem, 3vw, 2rem);
+}
+
+.simulation-paper-header .simulation-title {
+  align-items: flex-start;
+  margin-bottom: .75rem;
+}
+
+.simulation-paper-header h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 1.7rem + 2vw, 3.45rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+
+.simulation-title-icon {
+  margin-top: .18rem;
+  color: var(--paper-accent);
+}
+
+.simulation-paper-header > p {
+  max-width: 68ch;
+  color: var(--paper-muted);
+  font-size: clamp(1.05rem, 1rem + .4vw, 1.2rem);
+  line-height: 1.55;
+}
+
+.simulation-paper-header > p + p {
+  margin-top: .65rem;
+}
+
+.simulation-paper-header .simulation-paper-context {
+  color: var(--paper-ink);
+}
+
+.simulation-paper-contents {
+  margin-bottom: clamp(1.25rem, 3vw, 2.25rem);
+  padding: .75rem 1rem .5rem;
+  border-inline-start: 3px solid var(--paper-accent);
+  background: var(--paper-figure);
+}
+
+.simulation-paper-contents h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.simulation-paper-contents ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .95rem;
+}
+
+.simulation-paper-contents button {
+  min-height: 44px;
+  padding-block: .35rem;
+  color: var(--paper-accent);
+  font-size: .9375rem;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+
+.simulation-paper-contents button:hover {
+  color: var(--paper-ink);
 }
 
 .simulation-detail-section h2 {
-  margin-bottom: .85rem;
+  margin-bottom: .75rem;
+  font-family: Georgia, serif;
+  font-size: clamp(1.5rem, 1.35rem + .7vw, 2rem);
+  font-weight: 700;
+  line-height: 1.25;
 }
 
-.simulation-detail-section > p,
-.simulation-stage-detail p {
-  max-width: 64ch;
+.simulation-detail-section > p {
+  max-width: 68ch;
+  color: var(--paper-muted);
 }
 
-.simulation-walkthrough {
-  padding: clamp(.75rem, 2.5vw, 1.3rem);
-  border: 1px solid var(--portfolio-rule);
-  border-radius: .65rem;
-  background: var(--portfolio-panel);
-}
-
-.simulation-stages {
+.simulation-adaptations {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
-  gap: .5rem;
+  gap: .65rem;
 }
 
-.simulation-stages button {
-  width: 100%;
-  height: 100%;
-  min-height: 44px;
-  padding: .45rem .6rem;
-  border: 1px solid var(--portfolio-control);
-  border-radius: .4rem;
-  background: var(--portfolio-background);
-  color: var(--portfolio-text);
-  cursor: pointer;
-  font-weight: 600;
-  overflow-wrap: anywhere;
+.simulation-adaptations > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .3rem 1rem;
+  padding-block: .65rem;
+  border-bottom: 1px solid var(--paper-rule);
 }
 
-.simulation-stages button:hover {
-  text-decoration: underline;
+.simulation-adaptations dt {
+  align-self: start;
+  color: var(--paper-accent);
+  font-weight: 700;
 }
 
-.simulation-stages button[aria-pressed="true"] {
-  border-color: var(--portfolio-gold);
-  box-shadow: inset 0 -3px var(--portfolio-gold);
-  color: var(--portfolio-gold);
+.simulation-adaptations dd {
+  color: var(--paper-muted);
 }
 
-.simulation-stage-detail {
-  padding: 1rem .2rem .25rem;
+.simulation-process {
+  margin-top: 1.15rem;
 }
 
-.simulation-stage-detail h3,
+.simulation-flow-paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+}
+
+.simulation-flow-path h3 {
+  margin-bottom: .6rem;
+  color: var(--paper-accent);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.simulation-flow-path ol {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.simulation-flow-path li {
+  position: relative;
+  padding: .62rem .8rem;
+  border-inline-start: 2px solid var(--paper-accent);
+  border-radius: .35rem;
+  background: var(--paper-figure);
+}
+
+.simulation-flow-path li:not(:last-child)::after {
+  position: absolute;
+  inset-block-end: -.73rem;
+  inset-inline-start: 1rem;
+  width: .5rem;
+  height: .5rem;
+  border: solid var(--paper-accent);
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+  content: "";
+}
+
+.simulation-flow-path p {
+  margin-top: .15rem;
+  color: var(--paper-muted);
+  font-size: 1rem;
+}
+
+.simulation-process figcaption,
 .simulation-model h3 {
-  margin-bottom: .3rem;
+  margin-bottom: .65rem;
   font-size: 1.125rem;
   font-weight: 650;
 }
@@ -243,9 +359,9 @@
   align-items: center;
   margin: .35rem 0 0;
   padding: clamp(.65rem, 2vw, 1.1rem);
-  border: 1px solid var(--portfolio-rule);
-  border-radius: .65rem;
-  background: var(--portfolio-panel);
+  border: 1px solid var(--paper-rule);
+  border-radius: .45rem;
+  background: var(--paper-figure);
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
@@ -254,25 +370,26 @@
 .simulation-boundary {
   min-width: 0;
   padding: .8rem;
-  border: 1px solid var(--portfolio-control);
-  border-radius: .5rem;
-  background: var(--portfolio-background);
+  border: 1px solid var(--paper-control);
+  border-radius: .35rem;
+  background: var(--paper-background);
 }
 
 .simulation-boundary {
-  border-color: var(--portfolio-highlight);
+  border-color: var(--paper-accent);
 }
 
 .simulation-label {
   display: block;
   margin-bottom: .55rem;
-  color: var(--portfolio-highlight);
+  color: var(--paper-accent);
   font-size: .875rem;
   letter-spacing: .035em;
 }
 
 .simulation-architecture p {
   margin-top: .2rem;
+  color: var(--paper-muted);
 }
 
 .simulation-components {
@@ -285,9 +402,9 @@
 
 .simulation-components li {
   padding: .6rem .7rem;
-  border-inline-start: 2px solid var(--portfolio-highlight);
+  border-inline-start: 2px solid var(--paper-accent);
   border-radius: .25rem;
-  background: #222c3c;
+  background: var(--paper-figure);
 }
 
 .simulation-connector {
@@ -295,7 +412,7 @@
   justify-items: center;
   gap: .2rem;
   padding: .4rem .2rem;
-  color: var(--portfolio-muted);
+  color: var(--paper-muted);
   font-size: .875rem;
   text-align: center;
 }
@@ -304,12 +421,12 @@
   content: "";
   width: .45rem;
   height: .45rem;
-  border: solid var(--portfolio-highlight);
+  border: solid var(--paper-accent);
   border-width: 0 1px 1px 0;
   transform: rotate(45deg);
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 52rem) {
   .simulation-architecture {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.85fr) auto minmax(0, 1fr);
   }

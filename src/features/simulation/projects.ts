@@ -7,117 +7,110 @@ export type Architecture = {
   outputs: ArchitectureNode;
 };
 
-export type SimulationStep = readonly [name: string, event: string, detail: string];
+export type SimulationFlow = {
+  title: string;
+  steps: readonly ArchitectureNode[];
+};
 
 export type SimulationProject = {
-  id: string;
+  id: SimulationProjectId;
   title: string;
   summary: string;
+  context: string;
   description: string;
-  flow: readonly [SimulationStep, ...SimulationStep[]];
+  problem: string;
+  approach: string;
+  flows: readonly SimulationFlow[];
   measurement: string;
   diagrams: readonly Architecture[];
+  adaptations?: readonly ArchitectureNode[];
 };
 
 export const simulationIntro = "Discrete-event models built in AnyLogic to study how arrivals, queues, and shared resources affect logistics operations.";
 
-export const simulationProjects = [
+export const legacyDepotProjectIds: ReadonlySet<string> = new Set(["depot-layout", "depot-capacity", "depot-routing"]);
+
+export const simulationProjects: readonly SimulationProject[] = [
   {
-    id: "depot-layout",
-    title: "Container depot layout study",
-    summary: "Baseline traffic flow and a revised layout",
-    description: "I built a baseline model of trailer visits and used it to test a revised layout. The relayout changes how trailers are routed and staged while keeping the same depot services. Both models track time spent at each step and total time in the depot.",
-    flow: [
-      ["Gate-in", "A trailer enters the depot", "Arrival schedules generate import and export visits. Gate processing starts the visit, and traffic rules direct the trailer to the appropriate service area."],
-      ["Service areas", "The trailer is routed and staged", "The baseline uses the existing road network. The relayout adds a staging point before inspection and changes how export traffic approaches its next stop. Both versions retain inspection, cleaning, and lifting services."],
-      ["Gate-out", "The trailer departs", "Yard equipment handles the container and the trailer exits through the gate. Logged timestamps separate time spent at individual stages from total time on site."],
+    id: "container-depots",
+    title: "A reusable model for container depots",
+    summary: "One AnyLogic model structure adapted to three depots, including a relayout study.",
+    context: "A container depot is a yard where shipping containers are stored and serviced between trips. Trucks bring containers in or pick them up, and depot staff may inspect, clean, or repair them before they are used again.",
+    description: "I developed a reusable AnyLogic model structure and adapted it to three separate container depots. The same structure made new depot models easier to build. At one depot, I also used the baseline model to test a revised yard layout.",
+    problem: "All three depots handled similar trailer visits, including arrival, inspection, container handling, and departure. The road networks, queues, and equipment differed by site. Building each model independently would have meant rebuilding much of the same operating logic.",
+    approach: "I made the trailer visit the common part of the model. To adapt it to a depot, I used that site’s arrival and service-time data, updated the road network and service locations, and adjusted the resource and routing rules. That let me start each model from an existing structure and focus on the differences at the new site.",
+    adaptations: [
+      ["Relayout test", "At one depot, I modeled the existing layout first and then added a revised export route and a staging point before inspection. Both versions represent the same depot services."],
+      ["Service-area access", "Another depot needed limits on how many vehicles could enter inspection and cleaning areas, alongside its own road queue and equipment assignments."],
+      ["Exit routing", "The third depot had distinct inspection and cleaning queues and separate routing rules for vehicles leaving inspection, cleaning, and the container yard."],
     ],
-    measurement: "The two scorecards record process timestamps and dwell time by depot area. That gives the comparison a common set of measures for examining how the revised routing affects a visit.",
+    flows: [
+      { title: "Container return", steps: [
+        ["Gate-in", "A trailer arrives carrying a container."],
+        ["Inspection and cleaning", "The container is inspected and sent for cleaning if required."],
+        ["Yard lift", "Available equipment lifts the container off the trailer for storage."],
+        ["Gate-out", "The empty trailer leaves and its visit time is recorded."],
+      ] },
+      { title: "Container pickup", steps: [
+        ["Gate-in", "An empty trailer arrives to collect a container."],
+        ["Yard routing", "The trailer follows the local route to the assigned yard area."],
+        ["Yard lift", "The trailer waits for equipment to lift the container onto it."],
+        ["Gate-out", "The trailer departs with the container."],
+      ] },
+    ],
+    measurement: "The reusable structure made it simpler to build models for additional depots. The relayout study used process timestamps and trailer dwell time to compare the existing and revised layouts. The other site models also tracked throughput and equipment or service utilization where configured.",
     diagrams: [
       {
-        label: "Baseline model",
-        inputs: ["Arrival and service data", "Spreadsheets supply trailer arrival schedules and service-time distributions."],
+        label: "Reusable model structure across three depots",
+        inputs: ["Depot-specific inputs", "Arrival schedules and process times from spreadsheets, plus the site road layout, equipment, and routing rules."],
         components: [
-          ["Gate and traffic control", "Admit trailers and route them to the appropriate service area."],
-          ["Inspection and cleaning", "Queue trailers for inspection and route containers to cleaning as needed."],
-          ["Yard handling and departure", "Assign lifting equipment and process trailers through the exit gate."],
+          ["Gate and internal traffic", "Arrival schedules generate trailer visits. Gate-in passes each trailer to the local return or pickup route."],
+          ["Service queues and yard handling", "Returns can pass through inspection and cleaning. Both paths use yard lifting equipment to set down or collect a container."],
+          ["Gate-out and event logging", "Both paths converge at gate-out. Service and exit timestamps feed the site’s dwell-time and activity measures."],
         ],
-        outputs: ["Baseline scorecard", "Records process timestamps and trailer dwell time."],
+        outputs: ["Site-level observations", "Trailer dwell time and, where configured, throughput and resource utilization."],
       },
       {
-        label: "Relayout model",
-        inputs: ["Arrival and service data", "Spreadsheets supply trailer arrivals and operation times for the revised layout."],
+        label: "Baseline and relayout at one depot",
+        inputs: ["Two layout variants", "The existing road network and a proposed layout with revised routing and staging."],
         components: [
-          ["Revised road network", "Route trailers along the revised lanes and stage them before service."],
-          ["Depot services", "Retain gate-in, inspection, cleaning, and lifting in the revised layout."],
-          ["Yard handling and departure", "Assign lifting equipment and route trailers to the exit."],
+          ["Baseline routing", "Move trailers through the existing road network and service areas."],
+          ["Revised routing", "Change the export approach and add a staging point before inspection."],
+          ["Common depot services", "Represent gate-in, inspection, cleaning, lifting, and departure in both variants."],
         ],
-        outputs: ["Relayout scorecard", "Records the same timing measures used in the baseline model."],
+        outputs: ["Comparable scorecards", "Record process timestamps and trailer dwell time in both variants."],
       },
     ],
-  },
-  {
-    id: "depot-capacity",
-    title: "Depot queues and service capacity",
-    summary: "Access limits, service queues, and equipment utilization",
-    description: "This model simulates trailer queues and container handling at a depot. It tracks how access limits and equipment availability affect the time trailers spend on site.",
-    flow: [
-      ["Arrival queue", "A trailer joins the road queue", "Import and export arrivals are generated from schedules. A trailer waits for entry and moves on after gate processing."],
-      ["Inspection and cleaning", "A trailer requests space in a service area", "Access rules limit entry to the inspection and cleaning areas. Containers that need cleaning enter that service flow."],
-      ["Yard and exit", "A handling resource becomes available", "Side loaders and forklifts carry out container moves. The trailer then reaches gate-out, where the model can record its completed visit."],
-    ],
-    measurement: "Throughput counts completed movement, dwell time describes the length of a trailer visit, and utilization charts show how much of the modeled time inspection, cleaning, and loading resources are occupied.",
-    diagrams: [{
-      label: "Model architecture",
-      inputs: ["Arrival and process-time data", "Spreadsheets supply trailer arrivals and service-time distributions."],
-      components: [
-        ["Road queue and gate-in", "Hold arriving trailers on the road network and admit them through the entry gate."],
-        ["Inspection and cleaning areas", "Control vehicle access and route containers to cleaning as needed."],
-        ["Container yard and gate-out", "Assign handling equipment and process departing trailers."],
-      ],
-      outputs: ["Throughput and service charts", "Report trailer dwell time and the utilization of service and handling resources."],
-    }],
-  },
-  {
-    id: "depot-routing",
-    title: "Depot traffic and exit routing",
-    summary: "Separate service queues and routes to gate-out",
-    description: "This model simulates truck movements between depot services. It represents separate service queues and uses routing rules to move trucks from those queues and the yard toward the exit.",
-    flow: [
-      ["Road network", "Gate-in admits a trailer", "The trailer joins the internal road network and moves toward the queue associated with its next task."],
-      ["Service queues", "The trailer waits for its next service", "Inspection and cleaning have separate queues. The yard assigns handling equipment when a container needs to be lifted."],
-      ["Exit routing", "A traffic manager chooses the next route", "The model uses dedicated routing logic for departures from inspection, cleaning, and lifting areas before the trailer reaches gate-out."],
-    ],
-    measurement: "The model tracks throughput, trailer counts, import and export dwell time, and utilization of inspection and cleaning resources.",
-    diagrams: [{
-      label: "Model architecture",
-      inputs: ["Arrival and process-time data", "Spreadsheets supply trailer arrivals and service-time distributions."],
-      components: [
-        ["Gate and road network", "Admit trailers and route them to the appropriate service queue."],
-        ["Service queues and yard handling", "Process inspections and cleaning and assign equipment for yard moves."],
-        ["Exit routing", "Select routes from service and handling areas to gate-out."],
-      ],
-      outputs: ["Throughput and queue readouts", "Track trailer dwell time, vehicle counts, and service utilization."],
-    }],
   },
   {
     id: "warehouse-flow",
     title: "Warehouse flow and resource planning",
     summary: "Inbound freight, storage, picking, and outbound loading",
+    context: "A warehouse receives and stores goods until they are needed for an order. Incoming trucks unload at docks. Staff put goods into storage, pick the quantities ordered, and gather them near a loading dock for dispatch.",
     description: "This model follows freight from truck arrival through storage, order picking, and outbound loading. Labor shifts, equipment availability, and storage capacity govern when work can start.",
-    flow: [
-      ["Receiving", "An arriving truck takes an unloading dock", "Loose boxes and palletized freight follow different unloading and preparation paths. Work depends on the availability of the dock, workers, and handling equipment."],
-      ["Storage and picking", "Freight is put away or retrieved for an order", "The model checks capacity and assigns locations in rack or bulk storage. Outbound demand can retrieve a full pallet or pick a partial quantity."],
-      ["Outbound", "An order is checked and moved to a dock", "Picked freight is staged and checked before it is transferred to the loading area. Vehicles depart after loading."],
+    problem: "Inbound and outbound work draw on the same docks, staff, and handling equipment. The model was built to see how a delay or resource shortage in one process affects the rest of the warehouse.",
+    approach: "I used arrival schedules, order lines, initial stock, and storage layouts to initialize the model. It assigns docks and equipment as vehicles arrive, distinguishes loose boxes from palletized freight, and tracks orders through storage, picking, staging, and loading.",
+    flows: [
+      { title: "Inbound freight", steps: [
+        ["Arrival and dock assignment", "The truck waits until an unloading dock is available."],
+        ["Unload and prepare", "Loose boxes and palletized freight follow separate handling paths."],
+        ["Put away", "Freight goes to an available rack or bulk location and becomes available for orders."],
+      ] },
+      { title: "Outbound orders", steps: [
+        ["Release order", "Order lines identify what needs to come out of storage."],
+        ["Retrieve or pick", "Workers and equipment retrieve full pallets or pick partial quantities."],
+        ["Stage and check", "Picked goods are gathered and checked before transfer to the dock."],
+        ["Load and dispatch", "Freight is loaded and the outbound truck departs."],
+      ] },
     ],
     measurement: "The operations dashboard shows inbound and outbound activity, total truck turnaround, and the utilization of docks and equipment.",
     diagrams: [{
       label: "Model architecture",
       inputs: ["Warehouse planning data", "Imports truck arrivals, orders, initial stock, storage layouts, and staffing and process times."],
       components: [
-        ["Inbound docks", "Assign a dock, unload freight, and prepare it for storage."],
-        ["Storage and picking", "Assign storage locations and retrieve full or partial quantities for orders."],
-        ["Outbound staging and loading", "Check and stage orders, move cargo to shared docks, and load departing vehicles."],
+        ["Inbound docks", "Truck arrivals join the dock queue. Unloaded freight is prepared and handed off to putaway."],
+        ["Storage and picking", "Putaway adds stock to rack or bulk locations. Outbound order lines draw full pallets or partial quantities from that stock."],
+        ["Outbound staging and loading", "Picked goods move through staging and checks to shared docks. Labor and equipment availability govern the handoffs."],
       ],
       outputs: ["Operations dashboard", "Displays inbound and outbound activity, truck turnaround, and dock and equipment utilization."],
     }],
@@ -126,20 +119,32 @@ export const simulationProjects = [
     id: "terminal-operations",
     title: "Container terminal operations",
     summary: "Vessels, yard transfers, and external trucks",
+    context: "A container terminal is the part of a port that transfers shipping containers between vessels and land transport. Cranes at the quay, where vessels berth, lift containers on and off the ship. The yard holds containers until they can be loaded onto a vessel or collected by a truck.",
     description: "This model simulates vessel loading and discharge alongside truck pickups and deliveries. It follows containers between the quay, yard, and gates while vessels and vehicles compete for handling resources.",
-    flow: [
-      ["Quay", "A vessel is assigned quay space", "Quay cranes move containers during discharge and loading. Their work is coordinated with internal trailer availability."],
-      ["Yard", "An internal trailer transfers a container", "Internal trailers shuttle between the quay and yard blocks. Containers can be placed in the yard after discharge or carried back to the quay for loading."],
-      ["Truck gate", "An external truck arrives for pickup or delivery", "Gate processing admits the truck. Yard handling equipment moves containers between the truck and storage for pickup or delivery."],
+    problem: "A vessel discharge depends on a chain of shared resources. Quay cranes need internal trailers to carry containers to the yard, and external truck pickups and deliveries also require yard space and equipment.",
+    approach: "I modeled vessel calls and external truck activity as distinct flows connected through the yard. Vessel operations seize quay space and use cranes and internal trailers. External trucks enter through the gates and use yard equipment for pickups or deliveries.",
+    flows: [
+      { title: "Import from vessel", steps: [
+        ["Berth and discharge", "A quay crane lifts the container off the vessel."],
+        ["Transfer to yard", "An internal trailer carries it from the quay to a yard block."],
+        ["Store in yard", "Yard equipment sets the container down until pickup."],
+        ["Truck pickup", "An external truck passes gate-in, collects the container, and exits through gate-out."],
+      ] },
+      { title: "Export by vessel", steps: [
+        ["Truck delivery", "An external truck passes gate-in and drops the container in the yard."],
+        ["Stage in yard", "The container waits in storage until it is needed for vessel loading."],
+        ["Transfer to quay", "An internal trailer carries the container back to the quay."],
+        ["Load vessel", "A quay crane lifts the container onto the vessel."],
+      ] },
     ],
     measurement: "Daily and vessel-level activity tables record work in the model. Ship and yard throughput measure activity on the two sides of the internal transfer.",
     diagrams: [{
       label: "Model architecture",
       inputs: ["Vessel and truck data", "The spreadsheet interface supplies inputs for vessel, container, and truck activity."],
       components: [
-        ["Berths and quay cranes", "Allocate quay space and lift containers between vessels and the quay."],
-        ["Internal transport and yard storage", "Shuttle containers between quay and yard and assign storage locations."],
-        ["Truck gates and yard equipment", "Process gate arrivals and assign equipment for pickups and deliveries."],
+        ["Berths and quay cranes", "Vessel calls claim a berth. Cranes hand discharged containers to internal trailers and receive export containers for loading."],
+        ["Internal transport and yard storage", "Internal trailers connect the quay and yard in both directions. Yard storage is the handoff between vessel and truck activity."],
+        ["Truck gates and yard equipment", "Gate arrivals enter the pickup or delivery flow. Yard equipment transfers containers between storage and external trucks."],
       ],
       outputs: ["Vessel and daily activity tables", "Record vessel activity and track ship and yard throughput."],
     }],
@@ -148,24 +153,35 @@ export const simulationProjects = [
     id: "tank-logistics",
     title: "Reusable tank logistics",
     summary: "Road delivery, sea transport, and empty returns",
+    context: "A tank container is a reusable vessel mounted in a standard shipping frame. The same tank can be lifted from a truck onto a ship and back onto a truck. After delivery and unloading, it returns to the supply network to be filled again.",
     description: "This model follows reusable tanks through a road and sea supply chain. It represents filling at production sites, transfers through ports, delivery to customers, and the return of empty tanks.",
-    flow: [
-      ["Production", "An empty tank is filled", "Product accumulates in storage at a production site. A tank is filled and a truck takes it to the departure port."],
-      ["Sea transfer", "Loaded tanks are moved between ports", "Tanks queue for vessel loading. Vessel capacity, clearance delays, and sailing time govern when the load reaches the receiving port."],
-      ["Delivery and return", "The customer unloads the tank", "A truck delivers the loaded tank to an unloading bay. The empty tank returns through the port network and can be dispatched for another fill."],
+    problem: "Each delivery takes a reusable tank out of circulation until it has been unloaded and returned. Vessel capacity, port delays, and road journeys affect when those tanks become available for another shipment.",
+    approach: "I modeled a closed tank cycle. A tank is filled at a production site, trucked to a port, shipped, and delivered to a customer. After unloading, it travels back through the same port network to be reused.",
+    flows: [
+      { title: "Loaded delivery", steps: [
+        ["Fill at production site", "Stored product is loaded into an available empty tank."],
+        ["Truck to departure port", "The loaded tank joins the queue for vessel loading."],
+        ["Sail to receiving port", "Vessel capacity, clearance, and sailing time govern the sea transfer."],
+        ["Deliver and unload", "A truck takes the tank from the receiving port to a customer unloading bay."],
+      ] },
+      { title: "Empty return", steps: [
+        ["Collect empty tank", "A truck moves the unloaded tank back to the receiving port."],
+        ["Return by vessel", "The empty tank queues for loading and sails back to the departure port."],
+        ["Truck back for refill", "The tank returns to a production site and becomes available for another fill."],
+      ] },
     ],
     measurement: "The simulation map shows where tanks and vessels are in the cycle. Status changes distinguish filling, port handling, sailing, customer delivery, and the return of empties.",
     diagrams: [{
       label: "Model architecture",
       inputs: ["Workbook and scenario parameters", "Configure production sites, vehicle fleets, vessel capacity, and time ranges for clearance and transit."],
       components: [
-        ["Production, filling, and road haulage", "Store product, fill empty tanks, and dispatch loaded tanks to the departure port."],
-        ["Port handling and sea transport", "Queue tanks for loading, model clearance, and carry tanks between ports."],
-        ["Customer unloading and return", "Deliver loaded tanks by road and send empty tanks back through the port network."],
+        ["Production, filling, and road haulage", "Production supplies storage. Filling takes an empty tank from the fleet, and a truck hands the loaded tank off to the port."],
+        ["Port handling and sea transport", "Port queues feed vessel loading. Loaded tanks move toward the customer and empties move back on the return route."],
+        ["Customer unloading and fleet return", "The receiving port hands the loaded tank to a delivery truck. After unloading, the tank returns through the ports to rejoin the filling cycle."],
       ],
       outputs: ["Simulation map and fleet state", "Shows movement and fleet status through the loaded and return legs."],
     }],
   },
-] as const satisfies readonly SimulationProject[];
+];
 
-export type SimulationProjectId = typeof simulationProjects[number]["id"];
+export type SimulationProjectId = "container-depots" | "warehouse-flow" | "terminal-operations" | "tank-logistics";
