@@ -1,56 +1,240 @@
-.simulation-intro {
-  max-width: 62ch;
-}
-
-.simulation-projects {
-  display: grid;
-  gap: 1.75rem;
-  margin-top: 1.75rem;
-}
-
-.simulation-project {
-  padding: clamp(1rem, 3vw, 1.5rem);
-  border: 1px solid var(--portfolio-rule);
-  border-radius: .75rem;
+.simulation-browse {
+  border-top: 1px solid var(--portfolio-rule);
   background: var(--portfolio-panel);
 }
 
-.simulation-project h3 {
-  margin-bottom: .35rem;
-  font-size: clamp(1.2rem, 1.1rem + .5vw, 1.5rem);
-  font-weight: 600;
-  line-height: 1.25;
+.simulation-browse-menu {
+  position: relative;
 }
 
-.simulation-project > p {
-  max-width: 74ch;
-}
-
-.simulation-disclosure {
-  margin-top: .65rem;
-}
-
-.simulation-disclosure summary {
-  width: fit-content;
-  min-height: max(44px, 2.75rem);
+.simulation-browse-menu > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  min-height: 44px;
   padding-block: .55rem;
-  color: var(--portfolio-gold);
-  font-weight: 600;
   cursor: pointer;
+  font-size: .9375rem;
+  line-height: 1.35;
 }
 
-.simulation-disclosure summary:hover {
+.simulation-browse-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.simulation-browse-menu > summary > span:last-child {
+  flex: none;
+  color: var(--portfolio-gold);
   text-decoration: underline;
   text-underline-offset: .2em;
 }
 
-.simulation-sr-only {
+.simulation-browse-context {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.simulation-browse-menu nav {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  inset-block-start: calc(100% + .25rem);
+  inset-inline-end: 0;
+  width: min(100%, 23rem);
+  max-height: min(24rem, 58dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: .4rem;
+  border: 1px solid var(--portfolio-rule);
+  border-radius: .5rem;
+  background: var(--portfolio-background);
+  box-shadow: 0 .6rem 1.5rem #0005;
+}
+
+.portfolio .simulation-browse-menu nav a {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: .5rem;
+  border-radius: .25rem;
+  color: var(--portfolio-text);
+  font-size: .9375rem;
+  overflow-wrap: anywhere;
+}
+
+.simulation-browse-menu nav a:hover,
+.simulation-browse-menu nav a[aria-current] {
+  background: var(--portfolio-panel);
+  text-decoration: underline;
+}
+
+.simulation-small-icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--portfolio-highlight);
+}
+
+.simulation-title {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: .5rem;
+}
+
+.simulation-title h1 {
+  margin: 0;
+}
+
+.simulation-title-icon,
+.simulation-card-icon {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--portfolio-highlight);
+}
+
+.simulation-back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -.35rem 0 .55rem;
+  font-size: .9375rem;
+  text-decoration: underline;
+}
+
+.simulation-catalogue {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1rem;
+}
+
+.portfolio .simulation-catalogue > li > a {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  gap: .55rem;
+  padding: clamp(1rem, 2.5vw, 1.35rem);
+  border: 1px solid var(--portfolio-rule);
+  border-radius: .65rem;
+  background: var(--portfolio-panel);
+  color: var(--portfolio-text);
+}
+
+.simulation-catalogue > li > a:hover {
+  border-color: var(--portfolio-highlight);
+}
+
+.simulation-catalogue > li > a:hover h2 {
+  text-decoration: underline;
+}
+
+.simulation-card-title {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+
+.simulation-card-title h2,
+.simulation-detail-section h2 {
+  font-size: clamp(1.25rem, 1.1rem + .65vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.simulation-catalogue p,
+.simulation-detail-section > p,
+.simulation-stage-detail p,
+.simulation-architecture p {
+  color: var(--portfolio-muted);
+}
+
+.simulation-card-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .85rem;
+  margin-top: .45rem;
+  padding-top: .65rem;
+  border-top: 1px solid var(--portfolio-rule);
+  color: var(--portfolio-highlight);
+  font-size: .875rem;
+}
+
+.simulation-card-flow li + li::before {
+  content: "";
+  display: inline-block;
+  width: .55rem;
+  margin: 0 .35rem .25em 0;
+  border-top: 1px solid currentColor;
+}
+
+.simulation-detail-section {
+  padding-block: clamp(1.15rem, 3.5vw, 2.25rem);
+  border-top: 1px solid var(--portfolio-rule);
+}
+
+.simulation-detail-section h2 {
+  margin-bottom: .85rem;
+}
+
+.simulation-detail-section > p,
+.simulation-stage-detail p {
+  max-width: 64ch;
+}
+
+.simulation-walkthrough {
+  padding: clamp(.75rem, 2.5vw, 1.3rem);
+  border: 1px solid var(--portfolio-rule);
+  border-radius: .65rem;
+  background: var(--portfolio-panel);
+}
+
+.simulation-stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: .5rem;
+}
+
+.simulation-stages button {
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  padding: .45rem .6rem;
+  border: 1px solid var(--portfolio-control);
+  border-radius: .4rem;
+  background: var(--portfolio-background);
+  color: var(--portfolio-text);
+  cursor: pointer;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.simulation-stages button:hover {
+  text-decoration: underline;
+}
+
+.simulation-stages button[aria-pressed="true"] {
+  border-color: var(--portfolio-gold);
+  box-shadow: inset 0 -3px var(--portfolio-gold);
+  color: var(--portfolio-gold);
+}
+
+.simulation-stage-detail {
+  padding: 1rem .2rem .25rem;
+}
+
+.simulation-stage-detail h3,
+.simulation-model h3 {
+  margin-bottom: .3rem;
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.simulation-model + .simulation-model {
+  margin-top: 1.5rem;
 }
 
 .simulation-architecture {
@@ -58,6 +242,10 @@
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
   margin: .35rem 0 0;
+  padding: clamp(.65rem, 2vw, 1.1rem);
+  border: 1px solid var(--portfolio-rule);
+  border-radius: .65rem;
+  background: var(--portfolio-panel);
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
@@ -99,7 +287,7 @@
   padding: .6rem .7rem;
   border-inline-start: 2px solid var(--portfolio-highlight);
   border-radius: .25rem;
-  background: var(--portfolio-panel);
+  background: #222c3c;
 }
 
 .simulation-connector {

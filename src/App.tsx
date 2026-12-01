@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Portfolio from "./Portfolio";
-import { fieldSystemCategories, fieldSystemsRoute, legacyWorkRoute, routingLabRoute, visualizerRoute } from "./projectRoutes";
+import { fieldSystemCategories, fieldSystemsRoute, legacyWorkRoute, routingLabRoute, simulationRoute, visualizerRoute } from "./projectRoutes";
 import "./portfolio.css";
 
 const projectPages = new Map([
@@ -10,12 +10,15 @@ const projectPages = new Map([
 ]);
 
 const FieldSystems = lazy(() => import("./components/FieldSystems"));
+const SimulationPages = lazy(() => import("./features/simulation/SimulationPages"));
 
 export default function App() {
   const [route, setRoute] = useState(window.location.hash);
   const fieldSection = fieldSystemCategories.find(({ id }) => route === `${fieldSystemsRoute}/${id}`)?.id;
   const currentRoute = route === legacyWorkRoute || fieldSection ? fieldSystemsRoute : route;
   const isFieldSystems = currentRoute === fieldSystemsRoute;
+  const isSimulation = route === simulationRoute || route.startsWith(`${simulationRoute}/`);
+  const simulationProjectId = isSimulation ? route.slice(simulationRoute.length + 1) : undefined;
   const ProjectPage = projectPages.get(currentRoute);
 
   useEffect(() => {
@@ -25,20 +28,25 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (isFieldSystems) return;
+    if (isFieldSystems || isSimulation) return;
     if (ProjectPage || route === "#/") {
       window.scrollTo(0, 0);
     } else if (route.startsWith("#")) {
       document.getElementById(route.slice(1))?.scrollIntoView();
     }
-  }, [ProjectPage, route, isFieldSystems]);
+  }, [ProjectPage, route, isFieldSystems, isSimulation]);
 
   return (
     <div className="portfolio" id="home">
-      <Navbar route={currentRoute} />
-      {isFieldSystems || ProjectPage ? (
-        <Suspense fallback={<main className="portfolio-wrap portfolio-loading">Loading…</main>}>
-          {isFieldSystems ? <FieldSystems sectionId={fieldSection} /> : ProjectPage && <ProjectPage />}
+      {!isSimulation && <Navbar route={currentRoute} />}
+      {isFieldSystems || isSimulation || ProjectPage ? (
+        <Suspense fallback={<>
+          {isSimulation && <Navbar route={simulationRoute} />}
+          <main className="portfolio-wrap portfolio-loading">Loading…</main>
+        </>}>
+          {isFieldSystems && <FieldSystems sectionId={fieldSection} />}
+          {isSimulation && <SimulationPages projectId={simulationProjectId} />}
+          {ProjectPage && <ProjectPage />}
         </Suspense>
       ) : <Portfolio />}
     </div>

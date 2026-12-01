@@ -5,7 +5,7 @@ import ProjectPreview from "./features/pso-sa/ProjectPreview";
 import SimulationSection from "./features/simulation/SimulationSection";
 import berdayaBooking from "./assets/berdaya-booking.webp";
 import ruangTanpaNamaHomepage from "./assets/ruang-tanpa-nama-homepage.webp";
-import { fieldSystemCategories, fieldSystemsRoute, routingLabRoute, simulationLink, visualizerRoute, webProjectsSection } from "./projectRoutes";
+import { fieldSystemCategories, fieldSystemsRoute, routingLabRoute, simulationRoute, visualizerRoute, webProjectsSection } from "./projectRoutes";
 
 const contactEmail = "mustafaturner@me.com";
 
@@ -74,7 +74,7 @@ export default function Portfolio() {
           <h1 id="portfolio-name">Mustafa Turner</h1>
           <p className="portfolio-description">Simulation and optimization for logistics, and field systems for tracking, positioning, and environmental measurement.</p>
           <div className="portfolio-actions">
-            <a className="portfolio-button portfolio-button-primary" href={simulationLink}>Simulation projects</a>
+            <a className="portfolio-button portfolio-button-primary" href={simulationRoute}>Simulation projects</a>
             <a className="portfolio-button portfolio-button-secondary" href={fieldSystemsRoute}>Field systems</a>
           </div>
         </div>

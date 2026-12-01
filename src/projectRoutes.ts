@@ -3,7 +3,7 @@ export const routingLabRoute = "#/projects/mpvrpcd";
 export const fieldSystemsRoute = "#/field-systems";
 export const legacyWorkRoute = "#/work";
 export const simulationSection = "simulation";
-export const simulationLink = `#${simulationSection}`;
+export const simulationRoute = "#/simulation";
 export const fieldSystemCategories = [
   { id: "fleet-tracking", title: "Fleet tracking" },
   { id: "crane-positioning", title: "Crane positioning" },
