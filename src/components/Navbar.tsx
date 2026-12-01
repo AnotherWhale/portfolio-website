@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import brandIcon from "../assets/icon.svg";
-import { fieldSystemsRoute, routingLabRoute, visualizerRoute, webProjectsLink } from "../projectRoutes";
+import { fieldSystemsRoute, routingLabRoute, simulationLink, visualizerRoute, webProjectsLink } from "../projectRoutes";
 
 export default function Navbar({ route }: { route: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -56,6 +56,7 @@ export default function Navbar({ route }: { route: string }) {
           </svg>
         </button>
         <nav id="portfolio-navigation" aria-label="Portfolio navigation" data-open={menuOpen} onClick={() => setMenuOpen(false)}>
+          <a href={simulationLink} aria-current={route === simulationLink ? "location" : undefined}>Simulation</a>
           <a href="#projects" aria-current={researchPage || route === "#projects" ? "location" : undefined}>Research</a>
           <a href={fieldSystemsRoute} aria-current={route === fieldSystemsRoute ? "page" : undefined}>Field systems</a>
           <a href={webProjectsLink} aria-current={route === webProjectsLink ? "location" : undefined}>Web projects</a>

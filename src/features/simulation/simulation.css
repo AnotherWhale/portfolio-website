@@ -1,0 +1,132 @@
+.simulation-intro {
+  max-width: 62ch;
+}
+
+.simulation-projects {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 1.75rem;
+}
+
+.simulation-project {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--portfolio-rule);
+  border-radius: .75rem;
+  background: var(--portfolio-panel);
+}
+
+.simulation-project h3 {
+  margin-bottom: .35rem;
+  font-size: clamp(1.2rem, 1.1rem + .5vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.simulation-project > p {
+  max-width: 74ch;
+}
+
+.simulation-disclosure {
+  margin-top: .65rem;
+}
+
+.simulation-disclosure summary {
+  width: fit-content;
+  min-height: max(44px, 2.75rem);
+  padding-block: .55rem;
+  color: var(--portfolio-gold);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.simulation-disclosure summary:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.simulation-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.simulation-architecture {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  margin: .35rem 0 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.simulation-interface,
+.simulation-boundary {
+  min-width: 0;
+  padding: .8rem;
+  border: 1px solid var(--portfolio-control);
+  border-radius: .5rem;
+  background: var(--portfolio-background);
+}
+
+.simulation-boundary {
+  border-color: var(--portfolio-highlight);
+}
+
+.simulation-label {
+  display: block;
+  margin-bottom: .55rem;
+  color: var(--portfolio-highlight);
+  font-size: .875rem;
+  letter-spacing: .035em;
+}
+
+.simulation-architecture p {
+  margin-top: .2rem;
+}
+
+.simulation-components {
+  display: grid;
+  gap: .45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.simulation-components li {
+  padding: .6rem .7rem;
+  border-inline-start: 2px solid var(--portfolio-highlight);
+  border-radius: .25rem;
+  background: var(--portfolio-panel);
+}
+
+.simulation-connector {
+  display: grid;
+  justify-items: center;
+  gap: .2rem;
+  padding: .4rem .2rem;
+  color: var(--portfolio-muted);
+  font-size: .875rem;
+  text-align: center;
+}
+
+.simulation-connector::after {
+  content: "";
+  width: .45rem;
+  height: .45rem;
+  border: solid var(--portfolio-highlight);
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+
+@media (min-width: 48rem) {
+  .simulation-architecture {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.85fr) auto minmax(0, 1fr);
+  }
+
+  .simulation-connector::after {
+    transform: rotate(-45deg);
+  }
+}

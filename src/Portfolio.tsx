@@ -2,9 +2,10 @@ import FeaturedProject from "./components/FeaturedProject";
 import WaveBand from "./components/WaveBand";
 import RoutingPreview from "./features/mpvrpcd/RoutingPreview";
 import ProjectPreview from "./features/pso-sa/ProjectPreview";
+import SimulationSection from "./features/simulation/SimulationSection";
 import berdayaBooking from "./assets/berdaya-booking.webp";
 import ruangTanpaNamaHomepage from "./assets/ruang-tanpa-nama-homepage.webp";
-import { fieldSystemCategories, fieldSystemsRoute, routingLabRoute, visualizerRoute, webProjectsSection } from "./projectRoutes";
+import { fieldSystemCategories, fieldSystemsRoute, routingLabRoute, simulationLink, visualizerRoute, webProjectsSection } from "./projectRoutes";
 
 const contactEmail = "mustafaturner@me.com";
 
@@ -71,14 +72,16 @@ export default function Portfolio() {
         <div className="portfolio-wrap portfolio-intro">
           <p className="portfolio-role">Industrial engineer</p>
           <h1 id="portfolio-name">Mustafa Turner</h1>
-          <p className="portfolio-description">Optimization models for logistics and field systems for tracking, positioning, and environmental measurement.</p>
+          <p className="portfolio-description">Simulation and optimization for logistics, and field systems for tracking, positioning, and environmental measurement.</p>
           <div className="portfolio-actions">
-            <a className="portfolio-button portfolio-button-primary" href="#projects">Research</a>
+            <a className="portfolio-button portfolio-button-primary" href={simulationLink}>Simulation projects</a>
             <a className="portfolio-button portfolio-button-secondary" href={fieldSystemsRoute}>Field systems</a>
           </div>
         </div>
         <WaveBand />
       </section>
+
+      <SimulationSection />
 
       <section className="portfolio-wrap portfolio-section" id="projects" aria-labelledby="projects-heading">
         <h2 className="portfolio-heading" id="projects-heading">Research</h2>
