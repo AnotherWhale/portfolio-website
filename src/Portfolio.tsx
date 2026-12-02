@@ -1,4 +1,5 @@
 import FeaturedProject from "./components/FeaturedProject";
+import FieldSystemIcon from "./components/FieldSystemIcon";
 import WaveBand from "./components/WaveBand";
 import RoutingPreview from "./features/mpvrpcd/RoutingPreview";
 import ProjectPreview from "./features/pso-sa/ProjectPreview";
@@ -9,24 +10,36 @@ import { fieldSystemCategories, fieldSystemsRoute, routingLabRoute, simulationRo
 
 const contactEmail = "mustafaturner@me.com";
 
-const fieldSystemPreviews = {
-  "fleet-tracking": {
-    description: "Trailer positions and device history",
-    path: "M3 8h17v13H3z M20 12h5l4 4v5h-9 M9 25a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M24 25a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
-  },
-  "crane-positioning": {
-    description: "Local ranging and operator displays",
-    path: "M4 28h12 M8 28V5l20 6H4l4-6 M12 11v17 M8 16l4 4-4 4 M25 11v9a2 2 0 0 1-4 0",
-  },
-  "gnss-corrections": {
-    description: "Base stations, rovers, and RTCM streams",
-    path: "M12 12l8 8 M9 15l6-6 8 8-6 6z M7 17l-4 4 4 4 4-4 M21 11l4-4 4 4-4 4 M20 4a8 8 0 0 1 8 8 M14 24a6 6 0 0 1-6 6",
-  },
-  "environmental-monitoring": {
-    description: "Weather stations and tide loggers",
-    path: "M9 19H7a4 4 0 0 1 0-8 6 6 0 0 1 11-2 5 5 0 1 1 3 10h-2 M4 25q3-3 6 0t6 0 6 0 6 0 M4 29q3-3 6 0t6 0 6 0 6 0",
-  },
+const fieldSystemDescriptions = {
+  "fleet-tracking": "Trailer positions and device history",
+  "crane-positioning": "Local ranging and operator displays",
+  "gnss-corrections": "Base stations, rovers, and RTCM streams",
+  "environmental-monitoring": "Weather stations and tide loggers",
 };
+
+const selectedProjects = [
+  {
+    category: "Simulation · AnyLogic",
+    title: "Container depot simulation",
+    summary: "I developed a reusable model for three depots and used one site model to compare existing and proposed yard layouts.",
+    href: `${simulationRoute}/container-depots`,
+    action: "Read the depot case study",
+  },
+  {
+    category: "Field systems · GNSS",
+    title: "Crane positioning",
+    summary: "Local distance estimates feed an in-cab display. A browser dashboard monitors several cranes and shows past readings.",
+    href: `${fieldSystemsRoute}/crane-positioning`,
+    action: "Explore the crane system",
+  },
+  {
+    category: "Research · Optimization",
+    title: "Vehicle routing with cross-docking",
+    summary: "A thesis on routing and split deliveries, with an interactive worked example and a benchmark replay.",
+    href: routingLabRoute,
+    action: "Open the routing lab",
+  },
+] as const;
 
 const webProjects = [
   {
@@ -72,13 +85,37 @@ export default function Portfolio() {
         <div className="portfolio-wrap portfolio-intro">
           <p className="portfolio-role">Industrial engineer</p>
           <h1 id="portfolio-name">Mustafa Turner</h1>
-          <p className="portfolio-description">Simulation and optimization for logistics, and field systems for tracking, positioning, and environmental measurement.</p>
+          <p className="portfolio-description">I build simulation models for logistics operations and field systems for tracking, positioning, and environmental monitoring.</p>
           <div className="portfolio-actions">
-            <a className="portfolio-button portfolio-button-primary" href={simulationRoute}>Simulation projects</a>
-            <a className="portfolio-button portfolio-button-secondary" href={fieldSystemsRoute}>Field systems</a>
+            <a className="portfolio-button portfolio-button-primary" href="#selected-projects">See selected projects</a>
+            <a className="portfolio-button portfolio-button-secondary" href="#contact">Contact me</a>
           </div>
         </div>
         <WaveBand />
+      </section>
+
+      <section className="portfolio-wrap portfolio-section" id="selected-projects" aria-labelledby="selected-projects-heading">
+        <h2 className="portfolio-heading" id="selected-projects-heading">Selected projects</h2>
+        <div className="portfolio-selected-grid">
+          {selectedProjects.map(({ category, title, summary, href, action }) => (
+            <article className="portfolio-selected-project" key={href}>
+              <p className="portfolio-selected-category">{category}</p>
+              <h3>{title}</h3>
+              <p>{summary}</p>
+              <a href={href}>{action}</a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="portfolio-wrap portfolio-section" aria-labelledby="browse-work-heading">
+        <h2 className="portfolio-heading" id="browse-work-heading">Browse all work</h2>
+        <nav className="portfolio-browse-work" aria-label="Project categories">
+          <a href="#simulation">Simulation</a>
+          <a href="#projects">Research</a>
+          <a href="#work">Field systems</a>
+          <a href={`#${webProjectsSection}`}>Web projects</a>
+        </nav>
       </section>
 
       <SimulationSection />
@@ -115,13 +152,10 @@ export default function Portfolio() {
           {fieldSystemCategories.map(({ id, title }) => (
             <li key={id}>
               <a className="portfolio-field-link" href={`${fieldSystemsRoute}/${id}`}>
-                <svg className="portfolio-field-icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor"
-                  strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-                  <path d={fieldSystemPreviews[id].path} />
-                </svg>
+                <FieldSystemIcon id={id} className="portfolio-field-icon" />
                 <span className="portfolio-field-copy">
                   <strong>{title}</strong>
-                  <span>{fieldSystemPreviews[id].description}</span>
+                  <span>{fieldSystemDescriptions[id]}</span>
                 </span>
                 <svg className="portfolio-field-chevron" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor"
                   strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -166,9 +200,7 @@ export default function Portfolio() {
       <div className="portfolio-wrap portfolio-section portfolio-profile">
         <section className="portfolio-about" id="about" aria-labelledby="about-heading">
           <h2 className="portfolio-heading" id="about-heading">About</h2>
-          <p>I’m an industrial engineer with a master’s degree from Universitas Indonesia. My background is in simulation and optimization, including models of port and container depot operations and research on vehicle routing, cross-docking, and facility location.</p>
-          <p>I also build field systems for tracking, positioning, and environmental monitoring, and develop websites and web applications.</p>
-          <p>I use this site as a project journal and portfolio. It’s a place to document what I’ve built and explain how it works.</p>
+          <p>I’m an industrial engineer with a master’s degree from Universitas Indonesia. My work spans port and container depot simulation, vehicle routing research, and field systems.</p>
         </section>
         <section className="portfolio-contact" id="contact" aria-labelledby="contact-heading">
           <h2 className="portfolio-heading" id="contact-heading">Contact</h2>

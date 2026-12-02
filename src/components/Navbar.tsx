@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import brandIcon from "../assets/icon.svg";
-import { fieldSystemsRoute, routingLabRoute, simulationRoute, visualizerRoute, webProjectsLink } from "../projectRoutes";
+import { fieldSystemsRoute, routingLabRoute, simulationRoute, visualizerRoute } from "../projectRoutes";
 
 export default function Navbar({ route, sectionNavigation }: { route: string; sectionNavigation?: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -56,10 +56,7 @@ export default function Navbar({ route, sectionNavigation }: { route: string; se
           </svg>
         </button>
         <nav id="portfolio-navigation" aria-label="Portfolio navigation" data-open={menuOpen} onClick={() => setMenuOpen(false)}>
-          <a href={simulationRoute} aria-current={route === simulationRoute ? "page" : undefined}>Simulation</a>
-          <a href="#projects" aria-current={researchPage || route === "#projects" ? "location" : undefined}>Research</a>
-          <a href={fieldSystemsRoute} aria-current={route === fieldSystemsRoute ? "page" : undefined}>Field systems</a>
-          <a href={webProjectsLink} aria-current={route === webProjectsLink ? "location" : undefined}>Web projects</a>
+          <a href="#selected-projects" aria-current={route === "#selected-projects" || researchPage || route.startsWith(simulationRoute) || route.startsWith(fieldSystemsRoute) ? "location" : undefined}>Projects</a>
           <a href="#about" aria-current={route === "#about" ? "location" : undefined}>About</a>
           <a href="#contact" aria-current={route === "#contact" ? "location" : undefined}>Contact</a>
         </nav>

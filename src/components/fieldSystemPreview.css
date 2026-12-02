@@ -1,0 +1,194 @@
+.field-preview {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-block: .45rem .25rem;
+  border: 1px solid var(--portfolio-rule);
+  border-radius: .65rem;
+  background: var(--portfolio-panel);
+  overflow-wrap: anywhere;
+}
+
+.field-preview figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  padding: .85rem 1rem;
+  border-bottom: 1px solid var(--portfolio-rule);
+}
+
+.field-preview figcaption strong {
+  font-weight: 650;
+}
+
+.field-preview figcaption span {
+  color: var(--portfolio-muted);
+  font-size: .875rem;
+}
+
+.field-preview-body,
+.field-preview-panel,
+.field-preview-cab {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: .75rem;
+}
+
+.field-preview-body {
+  padding: clamp(.75rem, 2.4vw, 1.25rem);
+}
+
+.field-preview-panel,
+.field-preview-cab,
+.field-preview-distance {
+  padding: .75rem;
+  border: 1px solid var(--portfolio-rule);
+  border-radius: .4rem;
+  background: var(--portfolio-background);
+}
+
+.field-preview-cab {
+  width: min(100%, 30rem);
+  justify-self: center;
+  border: 2px solid var(--portfolio-control);
+}
+
+.field-preview-cab .field-preview-distance {
+  background: var(--portfolio-panel);
+}
+
+.field-preview-split,
+.field-preview-columns,
+.field-preview-readings {
+  display: grid;
+  gap: .65rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+}
+
+.field-preview-split {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
+.field-preview-readings > div {
+  display: grid;
+  align-content: start;
+  gap: .125rem;
+  border-top: 1px solid var(--portfolio-rule);
+  padding: .45rem .2rem 0;
+}
+
+.field-preview-readings dt {
+  color: var(--portfolio-muted);
+  font-size: .875rem;
+}
+
+.field-preview-readings dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.field-preview-label {
+  color: var(--portfolio-highlight);
+  font-weight: 650;
+}
+
+.field-preview-distance {
+  display: grid;
+  justify-items: center;
+  padding: 1rem;
+  text-align: center;
+}
+
+.field-preview-distance-value {
+  color: var(--portfolio-gold);
+  font-size: clamp(2rem, 1.5rem + 3vw, 3.25rem);
+  line-height: 1.15;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.field-preview-status {
+  margin-top: .25rem;
+  font-weight: 650;
+}
+
+.field-preview-map {
+  position: relative;
+  height: 9rem;
+  overflow: hidden;
+  border: 1px solid var(--portfolio-rule);
+  border-radius: .25rem;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 1.25rem, var(--portfolio-rule) 1.25rem calc(1.25rem + 1px)),
+    repeating-linear-gradient(90deg, transparent 0 1.25rem, var(--portfolio-rule) 1.25rem calc(1.25rem + 1px)),
+    var(--portfolio-panel);
+}
+
+.field-preview-map-line {
+  position: absolute;
+  inset: 0;
+  background: var(--portfolio-highlight);
+  clip-path: polygon(23% 61%, 73% 31%, 73% 33%, 23% 63%);
+}
+
+.field-preview-map-fleet .field-preview-map-line {
+  opacity: .5;
+  clip-path: polygon(0 81%, 23% 60%, 46% 61%, 58% 42%, 73% 30%, 100% 28%, 100% 31%, 73% 34%, 59% 45%, 47% 64%, 23% 64%, 0 85%);
+}
+
+.field-preview-map-markers span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: .25rem;
+  padding: .1rem .3rem;
+  background: var(--portfolio-gold);
+  color: var(--portfolio-background);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.field-preview-console {
+  display: grid;
+  gap: .35rem;
+  color: var(--portfolio-muted);
+  font: .875rem/1.5 ui-monospace, monospace;
+}
+
+.field-preview-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(.2rem, 1vw, .55rem);
+  height: 5rem;
+  border-bottom: 1px solid var(--portfolio-control);
+}
+
+.field-preview-bars span {
+  flex: 1;
+  border-radius: .2rem .2rem 0 0;
+  background: var(--portfolio-highlight);
+}
+
+.field-preview-axis {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem .75rem;
+  margin-top: .35rem;
+  color: var(--portfolio-muted);
+  font-size: .875rem;
+}
+
+.field-preview-line-chart {
+  position: relative;
+  height: 3.75rem;
+  border-bottom: 1px solid var(--portfolio-control);
+  background: repeating-linear-gradient(90deg, transparent 0 12.4%, var(--portfolio-rule) 12.4% 12.6%);
+}
+
+.field-preview-line-chart > div {
+  position: absolute;
+  inset: 0;
+  background: var(--portfolio-highlight);
+}
